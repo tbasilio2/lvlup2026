@@ -1,7 +1,7 @@
 # Launch roadmap
 
 ## Gamification
-- [ ] Add whole-app XP, levels, achievements, daily quests and trading progress; verify activity updates and saved-data reload.
+- [x] Add whole-app XP, levels, achievements, daily quests and trading progress; verify activity updates and saved-data reload.
 
 ## Launch tasks (outside this request)
 

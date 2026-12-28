@@ -53,7 +53,7 @@ function deriveStats(habits: Habit[], log: HabitLog, counts: { journals: number;
   };
 }
 
-export function useGamification() {
+export function useGamification(revision?: string) {
   const { user } = useAuth();
   const [state, setState] = useState<GamificationState>({
     loading: true,
@@ -69,12 +69,24 @@ export function useGamification() {
   const fetchData = useCallback(async () => {
     if (!user) return;
     try {
-      const count = (query: any, key: string, map: (n: number) => number = (n) => n) =>
-        query.then((res: any) => ({ key, n: res.error ? 0 : map(res.count ?? 0) }));
+      const count = async (query: PromiseLike<{ count: number | null; error: unknown }>, key: string) => {
+        const res = await query;
+        if (res.error) throw res.error;
+        return { key, n: res.count ?? 0 };
+      };
+      const loadLogs = async () => {
+        const rows: { habit_id: string; date: string }[] = [];
+        for (let offset = 0; ; offset += 1000) {
+          const res = await supabase.from("habit_logs").select("habit_id, date").eq("user_id", user.id).order("id").range(offset, offset + 999);
+          if (res.error) throw res.error;
+          rows.push(...res.data);
+          if (res.data.length < 1000) return { data: rows, error: null };
+        }
+      };
 
       const [habitsRes, logsRes, ...countRes] = await Promise.all([
-        supabase.from("habits").select("id, created_at").eq("user_id", user.id),
-        supabase.from("habit_logs").select("habit_id, date").eq("user_id", user.id),
+        supabase.from("habits").select("id, name, emoji, created_at").eq("user_id", user.id),
+        loadLogs(),
         count(supabase.from("journal_entries").select("id", { count: "exact", head: true }).eq("user_id", user.id), "journals"),
         count(supabase.from("trades").select("id", { count: "exact", head: true }).eq("user_id", user.id), "trades"),
         count(supabase.from("goals").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("completed", true), "goals"),
@@ -96,9 +108,9 @@ export function useGamification() {
 
       if (habitsRes.error || logsRes.error) throw habitsRes.error ?? logsRes.error;
 
-      const habits: Habit[] = habitsRes.data.map((h: any) => ({ id: h.id, name: h.name, emoji: h.emoji, created_at: h.created_at }));
+      const habits: Habit[] = habitsRes.data;
       const log: HabitLog = {};
-      logsRes.data.forEach((l: any) => {
+      logsRes.data.forEach((l) => {
         if (!log[l.date]) log[l.date] = [];
         log[l.date].push(l.habit_id);
       });
@@ -134,7 +146,7 @@ export function useGamification() {
     }
   }, [user]);
 
-  useEffect(() => { fetchData(); }, [fetchData]);
+  useEffect(() => { fetchData(); }, [fetchData, revision]);
 
   const refresh = useCallback(() => { setState((s) => ({ ...s, loading: true })); fetchData(); }, [fetchData]);
 

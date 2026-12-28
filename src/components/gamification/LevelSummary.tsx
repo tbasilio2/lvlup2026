@@ -17,7 +17,7 @@ const LevelSummary = ({ level, badges, streak }: LevelSummaryProps) => {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      <div className="flex items-center justify-between gap-4 mb-3">
+      <div className="flex items-center justify-between flex-wrap gap-4 mb-3">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/15 border border-primary/25">
             <Zap className="h-4 w-4 text-primary" />

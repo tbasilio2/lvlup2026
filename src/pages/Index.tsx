@@ -26,6 +26,7 @@ const focusContent: Record<string, { title: string; body: string; icon: typeof F
 const Index = ({ onboardingFocus }: IndexProps) => {
   const { user } = useAuth();
   const { habits, log, loading, addHabit, deleteHabit, toggleHabit } = useHabits();
+  const game = useGamification(JSON.stringify({ habits, log }));
   const today = useMemo(() => formatDate(new Date()), []);
   const todayCompleted = log[today] || [];
   const progress = habits.length > 0 ? todayCompleted.length / habits.length : 0;
@@ -47,6 +48,8 @@ const Index = ({ onboardingFocus }: IndexProps) => {
     </motion.header>
 
     <StreakWidget log={log} hasHabits={habits.length > 0} />
+    <section className="mb-6 space-y-2" aria-label="Your level"><XPBar level={game.level} /><Button variant="link" className="px-0 h-auto" onClick={() => window.location.href = "/profile"}>View achievements</Button></section>
+    <DailyQuests quests={game.quests} completed={game.questsCompletedToday} xpEarned={game.questXpEarnedToday} />
 
     {showQuickStart && habits.length === 0 && <motion.section className="mb-8 rounded-2xl border border-primary/20 bg-primary/5 p-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}><div className="flex items-start gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">{FocusIcon ? <FocusIcon className="h-5 w-5 text-primary" /> : <Sparkles className="h-5 w-5 text-primary" />}</div><div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wider text-primary">{onboardingFocus ? `${onboardingFocus} focus` : "Your first LvLUp day"}</p><h2 className="mt-1 text-lg font-semibold">{focus?.title ?? "Start small. Build momentum."}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{focus?.body ?? "Add one habit you genuinely want to repeat. You don't need a perfect system today — you need a first win."}</p><div className="mt-4 flex flex-wrap gap-2"><AddHabitDialog onAdd={(h) => { addHabit(h.name, h.emoji); setShowQuickStart(false); }} /><Button variant="ghost" className="rounded-xl" onClick={() => setShowQuickStart(false)}>I'll do it later</Button></div></div></div></motion.section>}
 

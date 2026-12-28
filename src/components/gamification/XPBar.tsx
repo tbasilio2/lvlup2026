@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Zap } from "lucide-react";
 import type { LevelInfo } from "@/lib/gamification";
 
@@ -8,6 +8,7 @@ interface XPBarProps {
 }
 
 const XPBar = ({ level, compact = false }: XPBarProps) => {
+  const reducedMotion = useReducedMotion();
   const remaining = level.nextLevelXp !== null ? level.nextLevelXp - level.xp : 0;
   return (
     <div className={compact ? "space-y-1.5" : "space-y-2"}>
@@ -25,12 +26,12 @@ const XPBar = ({ level, compact = false }: XPBarProps) => {
           {level.nextLevelXp !== null ? `${remaining} XP to LvL ${level.level + 1}` : "Max level"}
         </p>
       </div>
-      <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
+      <div className="h-1.5 rounded-full bg-secondary overflow-hidden" role="progressbar" aria-label="Level progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level.progress * 100)}>
         <motion.div
           className="h-full rounded-full bg-primary"
           initial={{ width: 0 }}
           animate={{ width: `${Math.round(level.progress * 100)}%` }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: reducedMotion ? 0 : 0.8, ease: "easeOut" }}
         />
       </div>
       {!compact && (

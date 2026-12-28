@@ -24,6 +24,7 @@ const Profile = () => {
   const currency = useCurrency();
   const strategies = useStrategies();
   const sub = useSubscription();
+  const game = useGamification();
 
   const [displayName, setDisplayName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -192,6 +193,12 @@ const Profile = () => {
             <RedeemLicenseDialog onRedeemed={sub.refresh} />
           </div>
 
+
+          <section className="mt-8 space-y-5" aria-label="Achievements">
+            <XPBar level={game.level} />
+            <h2 className="text-sm font-semibold">Achievements</h2>
+            <BadgeGrid badges={game.badges} />
+          </section>
 
           <div className="mt-10 pt-6 border-t border-border">
             <Button variant="outline" onClick={signOut} className="w-full rounded-xl py-3 gap-2 text-destructive hover:text-destructive border-destructive/20 hover:bg-destructive/10">

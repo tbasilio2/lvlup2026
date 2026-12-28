@@ -6,3 +6,4 @@
 - Reuse real journal components with explicitly illustrative sample data for public previews, because marketing must accurately represent the application without exposing customer data.
 - Track only allowlisted aggregate event names with no identity or input payload, because conversion measurement must not collect credentials or financial details.
 - Keep public subscription and separate education checkout URLs centralized and empty until configured, because unavailable checkout must fail safely.
+- Derive gamification from user-owned activity with shared pure scoring rules, never a client-editable XP balance; daily quests reflect existing rewards rather than awarding duplicate XP.

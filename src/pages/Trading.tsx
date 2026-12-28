@@ -41,6 +41,7 @@ const Trading = () => {
   const [chartSymbol, setChartSymbol] = useState("OANDA:EURUSD");
   const [mt5Refresh, setMt5Refresh] = useState(0);
   const analytics = useTradeAnalytics(trades);
+  const game = useGamification(JSON.stringify(trades));
 
   if (loading) {
     return (
@@ -110,6 +111,7 @@ const Trading = () => {
           </TabsList>
 
           <TabsContent value="journal" className="space-y-4">
+            <LevelSummary level={game.level} badges={game.badges} streak={game.streak} />
             <TradeHeroStats trades={trades} />
 
             {trades.length === 0 ? (

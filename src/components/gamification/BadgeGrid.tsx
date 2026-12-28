@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { BadgeCheck, Lock } from "lucide-react";
-import * as Icons from "lucide-react";
+import { BadgeCheck, Lock, CheckCircle, Flame, Trophy, Medal, BookOpen, TrendingUp, BarChart3, Target, Zap, Crown, type LucideIcon } from "lucide-react";
 import type { EarnedBadge } from "@/lib/gamification";
 
 interface BadgeGridProps {
   badges: EarnedBadge[];
 }
+
+const badgeIcons: Record<string, LucideIcon> = { CheckCircle, Flame, Trophy, Medal, BookOpen, TrendingUp, BarChart3, Target, Zap, Crown };
 
 const BadgeGrid = ({ badges }: BadgeGridProps) => {
   const earnedCount = badges.filter((b) => b.earned).length;
@@ -16,7 +17,7 @@ const BadgeGrid = ({ badges }: BadgeGridProps) => {
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {badges.map((badge, i) => {
-          const Icon = (Icons as any)[badge.icon] ?? BadgeCheck;
+          const Icon = badgeIcons[badge.icon] ?? BadgeCheck;
           return (
             <motion.div
               key={badge.id}
@@ -29,7 +30,7 @@ const BadgeGrid = ({ badges }: BadgeGridProps) => {
             >
               <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${badge.earned ? "bg-primary/15" : "bg-secondary/60"}`}>
                 {badge.earned
-                  ? <Icon className="h-4.5 w-4.5 text-primary" style={{ width: 18, height: 18 }} />
+                  ? <Icon className="h-[18px] w-[18px] text-primary" />
                   : <Lock className="h-3.5 w-3.5 text-muted-foreground/50" />}
               </div>
               <p className={`text-xs font-semibold leading-tight ${badge.earned ? "text-foreground" : "text-muted-foreground"}`}>{badge.name}</p>

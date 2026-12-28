@@ -19,11 +19,7 @@ describe("computeXp", () => {
       habitLogs: 10, perfectDays: 2, journalEntries: 3, trades: 4,
       chartAnalyses: 1, goalsCompleted: 1, weeklyReports: 1,
     });
-    expect(xp).toBe(
-      10 * XP_VALUES.habitCheckIn + 2 * XP_VALUES.perfectDay + 3 * XP_VALUES.journalEntry +
-      4 * XP_VALUES.tradeLogged + 1 * XP_VALUES.chartAnalysis + 1 * XP_VALUES.goalCompleted +
-      1 * XP_VALUES.weeklyReport,
-    );
+    expect(xp).toBe(345);
   });
 
   it("is zero with no activity", () => {
